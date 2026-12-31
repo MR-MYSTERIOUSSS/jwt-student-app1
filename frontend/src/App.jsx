@@ -3,7 +3,7 @@ import axios from "axios";
 import "./App.css";
  
 const API = (
-    import.meta.env.VITE_API_URL || "https://jwt-student-app2.onrender.com/api"
+    import.meta.env.VITE_API_URL || "https://jwt-student-app2-ryxm.onrender.com/api"
 ).replace(/\/+$/, "");
  
 function App() {
