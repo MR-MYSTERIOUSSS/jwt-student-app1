@@ -122,16 +122,34 @@ app.get("/api/students", verifyToken, (req, res) => {
 app.post("/api/students", verifyToken, (req, res) => {
     const { name, course } = req.body;
  
-    if (!name || !course) {
+    if (
+        typeof name !== "string" ||
+        typeof course !== "string" ||
+        !name.trim() ||
+        !course.trim()
+    ) {
         return res.status(400).json({
             message: "Name and course are required"
         });
     }
  
+    const normalizedName = name.trim().toLowerCase();
+    const normalizedCourse = course.trim().toLowerCase();
+    const duplicate = students.some(student =>
+        student.name.trim().toLowerCase() === normalizedName &&
+        student.course.trim().toLowerCase() === normalizedCourse
+    );
+
+    if (duplicate) {
+        return res.status(409).json({
+            message: "A student with this name and course already exists."
+        });
+    }
+
     const newStudent = {
         id: Date.now(),
-        name,
-        course
+        name: name.trim(),
+        course: course.trim()
     };
  
     students.push(newStudent);
