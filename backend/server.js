@@ -7,8 +7,10 @@ require("dotenv").config();
  
 const app = express();
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
-    .split(",")
+const allowedOrigins = [
+    "https://jwt-student-app1-frontend-puce.vercel.app",
+    ...(process.env.FRONTEND_URL || "http://localhost:5173").split(",")
+]
     .map(origin => origin.trim())
     .filter(Boolean);
 
